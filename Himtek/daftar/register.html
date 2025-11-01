@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Pendaftaran</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="daftar.css">
+</head>
+<body>
+    <div class="register-container">
+        <h2>PENDAFTARAN</h2>
+        <h5 class="motivation-subtitle">Mulai karir anda di sini!</h5>
+        
+        <form id="registerForm" action="#" method="POST">
+            <div class="input-group">
+                <label for="reg-name">Nama Lengkap</label>
+                <input type="text" id="reg-name" name="fullname" required placeholder="Masukkan nama lengkap">
+            </div>
+            
+            <div class="input-group">
+                <label for="reg-email">Email</label>
+                <input type="email" id="reg-email" name="email" required placeholder="Masukkan alamat email">
+            </div>
+            
+            <div class="input-group">
+                <label for="reg-password">
+                    <i class="fas fa-lock"></i>
+                    <span>Kata Sandi</span>
+                </label>
+                <div class="password-container">
+                    <input type="password" id="reg-password" name="password" required 
+                           placeholder="Masukkan kata sandi" autocomplete="new-password">
+                    <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <!-- Meter Kekuatan Kata Sandi -->
+                <div class="password-strength-meter">
+                    <div class="strength-bar"></div>
+                </div>
+                <small id="password-feedback" style="display: block; margin-top: 5px; font-size: 12px;"></small>
+            </div>
+            <!-- END KELOMPOK INPUT KATA SANDI -->
+            
+            <button type="submit">Daftar</button>
+        </form>
+        
+        <!-- Opsi masuk -->
+        <div class="switch-link">
+            Sudah punya akun? <a href="../index.html">Masuk di sini</a>
+        </div>
+    </div>
+
+    <!-- === KODE JAVASCRIPT UNTUK LOGIKA SANDI === -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const passwordInput = document.getElementById('reg-password');
+            const toggleButton = document.querySelector('.toggle-password');
+            const strengthBar = document.querySelector('.strength-bar');
+            const feedbackText = document.getElementById('password-feedback');
+            
+            // --- 1. Logika Toggle Password ---
+            toggleButton.addEventListener('click', () => {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                // Ganti ikon mata (eye ke eye-slash atau sebaliknya)
+                toggleButton.querySelector('i').classList.toggle('fa-eye');
+                toggleButton.querySelector('i').classList.toggle('fa-eye-slash');
+            });
+
+            // --- 2. Logika Kekuatan Kata Sandi ---
+            passwordInput.addEventListener('input', () => {
+                const password = passwordInput.value;
+                const score = calculatePasswordStrength(password);
+                updateStrengthMeter(score);
+            });
+
+            function calculatePasswordStrength(password) {
+                let score = 0;
+                if (!password) return 0;
+
+                // Cek Panjang kata sandi
+                if (password.length >= 8) score += 20;
+                if (password.length >= 10) score += 20;
+
+                // Cek Kombinasi karakter
+                if (/[a-z]/.test(password)) score += 10; // Huruf kecil
+                if (/[A-Z]/.test(password)) score += 10; // Huruf besar
+                if (/\d/.test(password)) score += 15;    // Angka
+                if (/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]+/.test(password)) score += 15; // Simbol
+
+                return Math.min(score, 100);
+            }
+
+            function updateStrengthMeter(score) {
+                strengthBar.style.width = score + '%';
+                strengthBar.className = 'strength-bar'; // Reset class
+                
+                let strengthMessage = "";
+                let barColor = "";
+
+                // Menentukan warna dan pesan berdasarkan skor
+                if (score >= 80) {
+                    barColor = 'var(--success-color)';
+                    strengthMessage = "Sangat Kuat";
+                } else if (score >= 60) {
+                    barColor = 'var(--medium-color)';
+                    strengthMessage = "Kuat";
+                } else if (score >= 40) {
+                    barColor = 'var(--warning-color)';
+                    strengthMessage = "Sedang";
+                } else if (score > 0) {
+                    barColor = 'var(--danger-color)';
+                    strengthMessage = "Lemah";
+                } else {
+                    barColor = 'transparent';
+                    strengthMessage = "";
+                }
+
+                strengthBar.style.backgroundColor = barColor;
+                feedbackText.textContent = strengthMessage;
+                feedbackText.style.color = barColor;
+            }
+        });
+    </script>
+</body>
+</html>

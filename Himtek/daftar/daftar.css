@@ -1,0 +1,202 @@
+/* daftar/daftar.css (RESPONSIF & BACKGROUND ESTETIK) */
+
+:root {
+    --bg-light: #F5F9E9; /* Ivory - Latar belakang utama (Terang) */
+    --text-dark: #515751; /* Ebony - Warna teks gelap */
+    --form-bg: #DCDDC7; /* Eggshell - Latar belakang kotak form */
+    --accent-color: #36453B; /* Dark Slate Grey - Warna aksen (tombol, link) */
+
+    /* Warna untuk Meter Kekuatan Kata Sandi */
+    --danger-color: #E74C3C; /* Merah (Lemah) */
+    --warning-color: #F39C12; /* Kuning (Sedang) */
+    --medium-color: #3498DB; /* Biru (Kuat) */
+    --success-color: #2ECC71; /* Hijau (Sangat Kuat) */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    
+    /* OPTIMASI VIEWPORT */
+    min-height: 100vh; 
+    width: 100%;
+    
+    /* SENTUHAN BACKGROUND AESTHETIC */
+    background: radial-gradient(circle at center, 
+        var(--bg-light) 0%, 
+        #EAEAD3 80%, 
+        var(--form-bg) 100% 
+    );
+    background-attachment: fixed; 
+    background-size: cover; 
+}
+
+.register-container {
+    background-color: var(--form-bg);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    width: 300px;
+    max-width: 90%; 
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Media Query untuk Mobile */
+@media (max-width: 400px) {
+    .register-container {
+        padding: 30px 20px;
+        width: 95%;
+    }
+}
+
+.register-container h2 {
+    text-align: center;
+    color: var(--text-dark);
+    margin-bottom: 5px; 
+    font-size: 26px;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+}
+
+.motivation-subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: var(--accent-color);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-style: italic;
+    font-weight: normal;
+}
+
+/* === GAYA INPUT GROUP DAN KONTROL SANDI === */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: flex; 
+    align-items: center;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.input-group label i {
+    margin-right: 8px;
+    color: var(--accent-color);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    color: var(--text-dark);
+    background-color: white;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(54, 69, 59, 0.2);
+}
+
+.password-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-container input {
+    flex-grow: 1; 
+    padding-right: 40px; 
+}
+
+.toggle-password {
+    position: absolute;
+    right: 1px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    color: var(--text-dark);
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    z-index: 10;
+}
+
+.toggle-password:hover {
+    opacity: 1;
+}
+
+.password-strength-meter {
+    height: 6px;
+    background-color: #E0E0E0;
+    border-radius: 3px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease, background-color 0.3s ease;
+    border-radius: 3px;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--accent-color);
+    color: var(--bg-light);
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 25px; /* Tambahkan margin bawah agar tombol tidak terlalu dekat dengan link switch */
+}
+
+button[type="submit"]:hover {
+    background-color: #2D3933;
+}
+
+button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+.switch-link {
+    text-align: center;
+    font-size: 14px;
+}
+
+.switch-link a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.switch-link a:hover {
+    text-decoration: underline;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
